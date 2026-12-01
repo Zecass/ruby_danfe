@@ -20,6 +20,15 @@ module RubyDanfe
         number
     end
 
+    # "0.1000" => "0,10%"; "12.3456" => "12,3456%"; "" => ""
+    def self.format_percent(number)
+      return "" if number.nil? || number.strip.empty?
+      int, frac = numerify(number, 4).split(",")
+      return number if frac.nil?
+      frac = frac.sub(/0+\z/, "").ljust(2, "0")
+      "#{int},#{frac}%"
+    end
+
     def self.invert(y)
       28.7.cm - y
     end

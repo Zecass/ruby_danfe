@@ -20,6 +20,12 @@ describe RubyDanfe do
   end
 
   describe ".render" do
+    it "renders a NF-e with IBS/CBS/IS (NT 2026.010)" do
+      pdf_string = RubyDanfe.render(File.read("#{base_dir}nfe_rtc.xml"))
+
+      expect(pdf_string).to include '%PDF-1.3'
+    end
+
     it "renders the PDF document to string based on a xml string" do
       xml_string = File.new("#{base_dir}nfe_with_ns.xml")
 

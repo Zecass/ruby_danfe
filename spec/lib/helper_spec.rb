@@ -110,4 +110,18 @@ describe RubyDanfe::Helper do
       end
     end
   end
+
+  describe ".format_percent" do
+    it "keeps at least two decimals" do
+      expect(RubyDanfe::Helper.format_percent("0.1000")).to eq "0,10%"
+    end
+
+    it "keeps significant decimals up to four" do
+      expect(RubyDanfe::Helper.format_percent("12.3456")).to eq "12,3456%"
+    end
+
+    it "returns empty string when absent" do
+      expect(RubyDanfe::Helper.format_percent("")).to eq ""
+    end
+  end
 end
